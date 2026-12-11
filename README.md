@@ -1,37 +1,79 @@
 # Inkwell
-  
-This is a project built with [Chef](https://chef.convex.dev) using [Convex](https://convex.dev) as its backend.
- You can find docs about Chef with useful information like how to deploy to production [here](https://docs.convex.dev/chef).
-  
-This project is connected to the Convex deployment named [`warmhearted-hornet-671`](https://dashboard.convex.dev/d/warmhearted-hornet-671).
-  
+
+Inkwell is a collaborative writing app built with React, Vite, and Convex. It includes rich-text editing, real-time collaboration, document sharing, account authentication, and optional PIN protection.
+
 ## Project structure
-  
-The frontend code is in the `app` directory and is built with [Vite](https://vitejs.dev/).
-  
-The backend code is in the `convex` directory.
-  
-`npm run dev` will start the frontend and backend servers.
 
-## App authentication
+- `src/` — React application and UI components
+- `convex/` — backend functions, schema, authentication, and HTTP routes
+- `public/` — static assets
 
-Chef apps use [Convex Auth](https://auth.convex.dev/) with Anonymous auth for easy sign in. You may wish to change this before deploying your app.
+## Requirements
 
-## Public document owner
+- Node.js and npm
+- A Convex account for local development and production
 
-Public document creation, public-document edit access, and account-level visibility controls
-require setting the Convex environment variable `INKWELL_OWNER_USER_ID` to the authenticated
-Convex user ID for `rayanrahman300@gmail.com`. Configure it with
-`npx convex env set INKWELL_OWNER_USER_ID <user-id>` after the account exists. The server verifies both that ID and
-the account email; the password must be managed through Convex Auth and is never stored in app code.
+## Local development
 
-## Developing and deploying your app
+Install dependencies:
 
-Check out the [Convex docs](https://docs.convex.dev/) for more information on how to develop with Convex.
-* If you're new to Convex, the [Overview](https://docs.convex.dev/understanding/) is a good place to start
-* Check out the [Hosting and Deployment](https://docs.convex.dev/production/) docs for how to deploy your app
-* Read the [Best Practices](https://docs.convex.dev/understanding/best-practices/) guide for tips on how to improve you app further
+```sh
+npm install
+```
 
-## HTTP API
+Start the Vite frontend and Convex development backend together:
 
-User-defined http routes are defined in the `convex/router.ts` file. We split these routes into a separate file from `convex/http.ts` to allow us to prevent the LLM from modifying the authentication routes.
+```sh
+npm run dev
+```
+
+On first run, the Convex CLI prompts you to sign in and select or create a development deployment. Vite opens the app at [http://localhost:5174](http://localhost:5174). The local Convex configuration is stored in `.env.local`; do not commit that file.
+
+Create a production frontend build locally with:
+
+```sh
+npm run build
+```
+
+## Deploy to Vercel with Convex
+
+The frontend is a static Vite site and the backend runs on Convex. Vercel can deploy both when connected to this Git repository.
+
+1. Push the project to a GitHub repository and import it into Vercel.
+2. In Convex, create or select a **production deployment** for this project and generate a **production deploy key**.
+3. In the Vercel project settings, add `CONVEX_DEPLOY_KEY` as an environment variable for **Production**. Treat this as a secret; do not put it in source code or commit it.
+4. Set the Vercel **Build Command** to:
+
+   ```sh
+   npx convex deploy --cmd-url-env-var-name VITE_CONVEX_URL --cmd 'npm run build'
+   ```
+
+   The command deploys the Convex functions and builds the frontend with `VITE_CONVEX_URL` pointing to the production deployment. The Vite output directory is `dist`.
+5. Deploy from Vercel, then open the deployment URL shown in the Vercel project.
+
+For Vercel Preview deployments, configure a separate Convex preview deploy key for Vercel's **Preview** environment. Do not expose the production deploy key to preview builds.
+
+Convex development and production deployments have separate databases. Development data is not automatically copied to production.
+
+### Public document owner
+
+Public document creation, public-document edit access, and account-level visibility controls require the production Convex environment variable `INKWELL_OWNER_USER_ID`. After the owner account has signed up on the production deployment, get its Convex user ID and set the variable on production:
+
+```sh
+npx convex env set --prod INKWELL_OWNER_USER_ID
+```
+
+The CLI will prompt for the value. Enter the Convex user ID, not the account email. The backend checks that this ID belongs to the configured owner account.
+
+## Authentication
+
+The app currently enables email/password authentication and anonymous sign-in. Review whether anonymous access and public sign-up are appropriate before sharing the production site.
+
+## Useful documentation
+
+- [Convex production deployment](https://docs.convex.dev/production/)
+- [Deploying a Convex app with Vercel](https://docs.convex.dev/production/hosting/vercel)
+- [Convex CLI deploy command](https://docs.convex.dev/cli/reference/deploy)
+- [Convex environment variables](https://docs.convex.dev/production/environment-variables)
+
+User-defined HTTP routes are in `convex/router.ts`; authentication HTTP routes are registered from `convex/http.ts`.
