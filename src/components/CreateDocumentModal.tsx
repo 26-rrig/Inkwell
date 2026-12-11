@@ -24,7 +24,7 @@ export function CreateDocumentModal({ onClose, onDocumentCreated }: CreateDocume
     e.preventDefault();
     if (!title.trim()) return;
 
-    if (showPinSection && pin) {
+    if (showPinSection) {
       if (pin.length < 4) {
         toast.error("PIN must be at least 4 digits");
         return;
@@ -47,7 +47,7 @@ export function CreateDocumentModal({ onClose, onDocumentCreated }: CreateDocume
       toast.success("Document created successfully");
     } catch (error) {
       console.error("Failed to create document:", error);
-      toast.error("Failed to create document");
+      toast.error(error instanceof Error ? error.message : "Failed to create document");
     } finally {
       setIsCreating(false);
     }
@@ -165,7 +165,11 @@ export function CreateDocumentModal({ onClose, onDocumentCreated }: CreateDocume
             </button>
             <button
               type="submit"
-              disabled={!title.trim() || isCreating || (showPinSection && pin !== "" && pin !== confirmPin)}
+              disabled={
+                !title.trim() ||
+                isCreating ||
+                (showPinSection && (pin.length < 4 || pin !== confirmPin))
+              }
               className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               {isCreating ? "Creating..." : "Create"}

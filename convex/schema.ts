@@ -43,6 +43,14 @@ const applicationTables = {
     fontFamily: v.optional(v.union(v.literal("mono"), v.literal("sans"), v.literal("serif"))),
   })
     .index("by_user", ["userId"]),
+
+  documentUnlocks: defineTable({
+    documentId: v.id("documents"),
+    userId: v.id("users"),
+    expiresAt: v.number(),
+  })
+    .index("by_user_document", ["userId", "documentId"])
+    .index("by_document", ["documentId"]),
   
   friendRequests: defineTable({
     fromUserId: v.id("users"),

@@ -41,6 +41,17 @@ async function checkPermissions(
   if (!canView) {
     throw new Error("Not authorized to access this document");
   }
+  if (document.isLocked) {
+    const unlock = await ctx.db
+      .query("documentUnlocks")
+      .withIndex("by_user_document", (q) =>
+        q.eq("userId", userId).eq("documentId", document._id),
+      )
+      .first();
+    if (!unlock || unlock.expiresAt <= Date.now()) {
+      throw new Error("Document is locked");
+    }
+  }
   const canEdit = document.isPublic
     ? isOwner || document.editors?.includes(userId)
     : document.createdBy === userId || document.editors?.includes(userId);

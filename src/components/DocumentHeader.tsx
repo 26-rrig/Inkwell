@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import { Id } from "../../convex/_generated/dataModel";
@@ -19,34 +19,43 @@ interface DocumentHeaderProps {
 export function DocumentHeader({ document }: DocumentHeaderProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [title, setTitle] = useState(document.title);
-  const [email, setEmail] = useState("");
+  const [shareEmail, setShareEmail] = useState("");
+  const [visibilityEmail, setVisibilityEmail] = useState("");
   const [canEdit, setCanEdit] = useState(false);
   const [hideAccount, setHideAccount] = useState(true);
+  const [isSavingTitle, setIsSavingTitle] = useState(false);
   const updateTitle = useMutation(api.documents.updateTitle);
   const shareByEmail = useMutation(api.documents.shareByEmail);
   const setHiddenByEmail = useMutation(api.documents.setHiddenByEmail);
 
+  useEffect(() => {
+    if (!isEditing) setTitle(document.title);
+  }, [document.title, isEditing]);
+
   const handleSave = async () => {
+    if (isSavingTitle) return;
+    setIsSavingTitle(true);
     try {
       if (title.trim() && title !== document.title) {
         await updateTitle({ id: document._id, title: title.trim() });
       } else {
         setTitle(document.title);
       }
-    } catch {
-      toast.error("You don't have permission to edit this title");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not update document title");
       setTitle(document.title);
     } finally {
       setIsEditing(false);
+      setIsSavingTitle(false);
     }
   };
 
   const handleShare = async (event: React.FormEvent) => {
     event.preventDefault();
     try {
-      await shareByEmail({ id: document._id, email, canEdit });
-      toast.success(`Document shared with ${email.trim()}`);
-      setEmail("");
+      await shareByEmail({ id: document._id, email: shareEmail, canEdit });
+      toast.success(`Document shared with ${shareEmail.trim()}`);
+      setShareEmail("");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Could not share document");
     }
@@ -55,9 +64,9 @@ export function DocumentHeader({ document }: DocumentHeaderProps) {
   const handleVisibility = async (event: React.FormEvent) => {
     event.preventDefault();
     try {
-      await setHiddenByEmail({ id: document._id, email, hidden: hideAccount });
+      await setHiddenByEmail({ id: document._id, email: visibilityEmail, hidden: hideAccount });
       toast.success(hideAccount ? "Document hidden from account" : "Document visible to account");
-      setEmail("");
+      setVisibilityEmail("");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Could not update visibility");
     }
@@ -114,8 +123,8 @@ export function DocumentHeader({ document }: DocumentHeaderProps) {
                 id="share-email"
                 type="email"
                 required
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
+                value={shareEmail}
+                onChange={(event) => setShareEmail(event.target.value)}
                 placeholder="name@example.com"
                 className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
               />
@@ -141,8 +150,8 @@ export function DocumentHeader({ document }: DocumentHeaderProps) {
                   id="hide-email"
                   type="email"
                   required
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
+                  value={visibilityEmail}
+                  onChange={(event) => setVisibilityEmail(event.target.value)}
                   placeholder="Account email"
                   className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
                 />

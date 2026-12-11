@@ -121,7 +121,7 @@ function MainApp() {
         </header>
         <main className="flex-1">
           {selectedDocumentId ? (
-            <DocumentEditor documentId={selectedDocumentId} />
+            <DocumentEditor key={selectedDocumentId} documentId={selectedDocumentId} />
           ) : (
             <div className="workspace-empty-state flex min-h-[calc(100vh-5rem)] items-center justify-center p-6 sm:p-10">
               <div className="empty-state-content relative w-full max-w-4xl overflow-hidden rounded-[2rem] border border-gray-200 bg-white p-8 text-left sm:p-12 lg:p-16">

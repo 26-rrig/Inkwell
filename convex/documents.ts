@@ -6,6 +6,7 @@ import { MutationCtx, QueryCtx } from "./_generated/server";
 
 const OWNER_EMAIL = "rayanrahman300@gmail.com";
 const OWNER_USER_ID = process.env.INKWELL_OWNER_USER_ID;
+const PIN_UNLOCK_DURATION_MS = 15 * 60 * 1000;
 type DocumentContext = QueryCtx | MutationCtx;
 
 async function getUser(ctx: DocumentContext, userId: Id<"users">) {
@@ -188,7 +189,26 @@ export const verifyPin = mutation({
     if (!document) throw new Error("Document not found");
     if (!canView(document, userId)) throw new Error("Not authorized to access this document");
     if (!document.pinHash) return true;
-    return await verifyPinHash(args.pin, document.pinHash);
+    const isValid = await verifyPinHash(args.pin, document.pinHash);
+    if (!isValid) return false;
+
+    const expiresAt = Date.now() + PIN_UNLOCK_DURATION_MS;
+    const existingUnlock = await ctx.db
+      .query("documentUnlocks")
+      .withIndex("by_user_document", (q) =>
+        q.eq("userId", userId).eq("documentId", args.id),
+      )
+      .first();
+    if (existingUnlock) {
+      await ctx.db.patch(existingUnlock._id, { expiresAt });
+    } else {
+      await ctx.db.insert("documentUnlocks", {
+        documentId: args.id,
+        userId,
+        expiresAt,
+      });
+    }
+    return true;
   },
 });
 
@@ -208,6 +228,11 @@ export const updatePin = mutation({
       if (!(await verifyPinHash(args.currentPin, document.pinHash))) throw new Error("Invalid current PIN");
     }
     const pinHash = args.newPin?.trim() ? await hashPin(args.newPin) : undefined;
+    const unlocks = await ctx.db
+      .query("documentUnlocks")
+      .withIndex("by_document", (q) => q.eq("documentId", args.id))
+      .collect();
+    await Promise.all(unlocks.map((unlock) => ctx.db.delete(unlock._id)));
     await ctx.db.patch(args.id, {
       pinHash,
       isLocked: Boolean(pinHash),
@@ -267,6 +292,11 @@ export const delete_ = mutation({
       ? await isOwner(ctx, userId)
       : document.createdBy === userId;
     if (!canDelete) throw new Error("Not authorized to delete this document");
+    const unlocks = await ctx.db
+      .query("documentUnlocks")
+      .withIndex("by_document", (q) => q.eq("documentId", args.id))
+      .collect();
+    await Promise.all(unlocks.map((unlock) => ctx.db.delete(unlock._id)));
     await ctx.db.delete(args.id);
   },
 });

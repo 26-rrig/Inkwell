@@ -4,10 +4,11 @@ import { api } from "../../convex/_generated/api";
 import { Id } from "../../convex/_generated/dataModel";
 import { CreateDocumentModal } from "./CreateDocumentModal";
 import { SearchBar } from "./SearchBar";
+import { toast } from "../lib/toast";
 
 interface SidebarProps {
   selectedDocumentId: Id<"documents"> | null;
-  onSelectDocument: (id: Id<"documents">) => void;
+  onSelectDocument: (id: Id<"documents"> | null) => void;
   isOpen: boolean;
   onToggle: () => void;
 }
@@ -27,9 +28,13 @@ export function Sidebar({ selectedDocumentId, onSelectDocument, isOpen, onToggle
   const handleDeleteDocument = async (id: Id<"documents">, e: React.MouseEvent) => {
     e.stopPropagation();
     if (confirm("Are you sure you want to delete this document?")) {
-      await deleteDocument({ id });
-      if (selectedDocumentId === id) {
-        onSelectDocument(null as any);
+      const wasSelected = selectedDocumentId === id;
+      if (wasSelected) onSelectDocument(null);
+      try {
+        await deleteDocument({ id });
+      } catch (error) {
+        if (wasSelected) onSelectDocument(id);
+        toast.error(error instanceof Error ? error.message : "Could not delete document");
       }
     }
   };

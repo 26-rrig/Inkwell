@@ -8,29 +8,50 @@ export function SignInForm() {
   const [flow, setFlow] = useState<"signIn" | "signUp">("signIn");
   const [submitting, setSubmitting] = useState(false);
 
+  const handlePasswordSignIn = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setSubmitting(true);
+    const formData = new FormData(event.currentTarget);
+    formData.set("flow", flow);
+
+    try {
+      await signIn("password", formData);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "";
+      if (message.includes("Invalid password")) {
+        toast.error("Invalid password. Please try again.");
+      } else {
+        toast.error(
+          flow === "signIn"
+            ? "Could not sign in. Check your details and try again."
+            : "Could not sign up. Please try again.",
+        );
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleAnonymousSignIn = async () => {
+    setSubmitting(true);
+    try {
+      await signIn("anonymous");
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Could not sign in anonymously. Please try again.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <div className="w-full">
       <form
         className="flex flex-col gap-form-field"
-        onSubmit={(e) => {
-          e.preventDefault();
-          setSubmitting(true);
-          const formData = new FormData(e.target as HTMLFormElement);
-          formData.set("flow", flow);
-          void signIn("password", formData).catch((error) => {
-            let toastTitle = "";
-            if (error.message.includes("Invalid password")) {
-              toastTitle = "Invalid password. Please try again.";
-            } else {
-              toastTitle =
-                flow === "signIn"
-                  ? "Could not sign in, did you mean to sign up?"
-                  : "Could not sign up, did you mean to sign in?";
-            }
-            toast.error(toastTitle);
-            setSubmitting(false);
-          });
-        }}
+        onSubmit={(event) => void handlePasswordSignIn(event)}
       >
         <input
           className="auth-input-field"
@@ -47,7 +68,7 @@ export function SignInForm() {
           required
         />
         <button className="auth-button" type="submit" disabled={submitting}>
-          {flow === "signIn" ? "Sign in" : "Sign up"}
+          {submitting ? "Connecting..." : flow === "signIn" ? "Sign in" : "Sign up"}
         </button>
         <div className="text-center text-sm text-secondary">
           <span>
@@ -69,8 +90,12 @@ export function SignInForm() {
         <span className="mx-4 text-secondary">or</span>
         <hr className="my-4 grow border-gray-200" />
       </div>
-      <button className="auth-button" onClick={() => void signIn("anonymous")}>
-        Sign in anonymously
+      <button
+        className="auth-button"
+        onClick={() => void handleAnonymousSignIn()}
+        disabled={submitting}
+      >
+        {submitting ? "Connecting..." : "Sign in anonymously"}
       </button>
     </div>
   );

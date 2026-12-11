@@ -69,6 +69,8 @@ The CLI will prompt for the value. Enter the Convex user ID, not the account ema
 
 The app currently enables email/password authentication and anonymous sign-in. Review whether anonymous access and public sign-up are appropriate before sharing the production site.
 
+Convex Auth also needs signing keys on each Convex deployment. Configure the development deployment with `npx @convex-dev/auth` and the production deployment with `npx @convex-dev/auth --prod`. When prompted, use `http://localhost:5174` for local development and your public Vercel URL for production. The CLI generates and stores `JWT_PRIVATE_KEY` and `JWKS` in Convex; these are not Vercel environment variables and do not require a paid Vercel plan. Never commit or share the private key.
+
 ## Useful documentation
 
 - [Convex production deployment](https://docs.convex.dev/production/)
