@@ -1,0 +1,611 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-light: #ffffff;
+  --color-dark: #171717;
+}
+
+.accent-text {
+  @apply text-slate-600;
+}
+
+body {
+  font-family:
+    "IBM Plex Mono",
+    "Inter Variable",
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    "Noto Sans",
+    sans-serif,
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol",
+    "Noto Color Emoji";
+  color: var(--color-dark);
+  background: var(--color-light);
+}
+
+:root[data-font-family="mono"] body,
+:root[data-font-family="mono"] .bn-editor {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root[data-font-family="sans"] body,
+:root[data-font-family="sans"] .bn-editor {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+:root[data-font-family="serif"] body,
+:root[data-font-family="serif"] .bn-editor {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-light: #111214;
+  --color-dark: #f3f4f6;
+}
+
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .app-shell {
+  background-color: #111214;
+  color: #f3f4f6;
+}
+
+:root[data-theme="dark"] .bg-white,
+:root[data-theme="dark"] .settings-panel,
+:root[data-theme="dark"] .tutorial-panel,
+:root[data-theme="dark"] .login-form-panel {
+  background-color: #191a1d !important;
+}
+
+:root[data-theme="dark"] .bg-gray-50 {
+  background-color: #141518 !important;
+}
+
+:root[data-theme="dark"] .bg-gray-100,
+:root[data-theme="dark"] .hover\:bg-gray-100:hover,
+:root[data-theme="dark"] .hover\:bg-gray-50:hover {
+  background-color: #26272b !important;
+}
+
+:root[data-theme="dark"] .text-black,
+:root[data-theme="dark"] .text-gray-900,
+:root[data-theme="dark"] .text-gray-800,
+:root[data-theme="dark"] .text-gray-700 {
+  color: #f3f4f6 !important;
+}
+
+:root[data-theme="dark"] .text-gray-600,
+:root[data-theme="dark"] .text-gray-500 {
+  color: #a1a1aa !important;
+}
+
+:root[data-theme="dark"] .border-gray-200,
+:root[data-theme="dark"] .border-gray-300 {
+  border-color: #34353a !important;
+}
+
+:root[data-theme="dark"] .bn-container,
+:root[data-theme="dark"] .bn-editor,
+:root[data-theme="dark"] .bn-block-content {
+  background-color: #191a1d !important;
+  color: #f3f4f6 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    color-scheme: dark;
+    --color-light: #111214;
+    --color-dark: #f3f4f6;
+  }
+
+  :root[data-theme="system"] body,
+  :root[data-theme="system"] .app-shell {
+    background-color: #111214;
+    color: #f3f4f6;
+  }
+
+  :root[data-theme="system"] .bg-white,
+  :root[data-theme="system"] .settings-panel,
+  :root[data-theme="system"] .tutorial-panel {
+    background-color: #191a1d !important;
+  }
+
+  :root[data-theme="system"] .text-black,
+  :root[data-theme="system"] .text-gray-900,
+  :root[data-theme="system"] .text-gray-800,
+  :root[data-theme="system"] .text-gray-700 {
+    color: #f3f4f6 !important;
+  }
+}
+
+/* Accessibility Settings */
+[data-text-size="small"] {
+  font-size: 14px;
+}
+
+[data-text-size="medium"] {
+  font-size: 16px;
+}
+
+[data-text-size="large"] {
+  font-size: 18px;
+}
+
+[data-text-size="extra-large"] {
+  font-size: 20px;
+}
+
+[data-bold-text="true"] * {
+  font-weight: 600 !important;
+}
+
+[data-high-contrast="true"] {
+  --color-light: #ffffff;
+  --color-dark: #000000;
+}
+
+[data-high-contrast="true"] .text-gray-500 {
+  @apply text-gray-800;
+}
+
+[data-high-contrast="true"] .text-gray-600 {
+  @apply text-gray-900;
+}
+
+[data-high-contrast="true"] .bg-gray-50 {
+  @apply bg-white;
+}
+
+[data-high-contrast="true"] .bg-gray-100 {
+  @apply bg-gray-200;
+}
+
+[data-high-contrast="true"] .border-gray-200 {
+  @apply border-gray-400;
+}
+
+[data-reduced-motion="true"] * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* only use this to update the style of the auth input fields. use a different class for all other input fields */
+.auth-input-field {
+  @apply w-full px-4 py-3 rounded-container bg-white border border-gray-200 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow shadow-sm hover:shadow;
+}
+
+/* only use this to update the style of the auth buttons. use the button class for all other buttons */
+.auth-button {
+  @apply w-full px-4 py-3 rounded bg-primary text-white font-semibold hover:bg-primary-hover transition-colors shadow-sm hover:shadow disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+/* Sign out button styling */
+.sign-out-button {
+  background-color: #D9534F;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.sign-out-button:hover {
+  background-color: #C9302C;
+}
+
+/* BlockNote editor styling */
+.bn-container {
+  @apply bg-white;
+}
+
+.bn-editor {
+  @apply text-gray-900;
+  font-family: "IBM Plex Mono", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+.bn-block-content {
+  @apply text-gray-900;
+}
+
+/* Focus styles for better accessibility */
+.bn-editor:focus-within {
+  @apply outline-none;
+}
+
+/* Placeholder styling */
+.bn-block-content[data-placeholder]:before {
+  @apply text-gray-400;
+}
+
+/* Selection styling */
+.ProseMirror-selectednode {
+  @apply outline-2 outline-blue-500 outline-offset-2;
+}
+
+/* Collaboration cursor styling */
+.collaboration-cursor__caret {
+  border-left: 1px solid #0ea5e9;
+  border-right: 1px solid #0ea5e9;
+  margin-left: -1px;
+  margin-right: -1px;
+  pointer-events: none;
+  position: relative;
+  word-break: normal;
+}
+
+.collaboration-cursor__label {
+  background-color: #0ea5e9;
+  border-radius: 3px 3px 3px 0;
+  color: #fff;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  left: -1px;
+  line-height: normal;
+  padding: 0.1rem 0.3rem;
+  position: absolute;
+  top: -1.4em;
+  user-select: none;
+  white-space: nowrap;
+}
+
+:where(button, input, select, textarea, a, summary):focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+[data-high-contrast="true"] {
+  --color-light: #ffffff;
+  --color-dark: #000000;
+}
+
+[data-reduced-motion="true"] * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.font-caveat {
+  font-family: "Caveat", cursive;
+}
+
+.font-merriweather,
+.login-headline,
+.login-form-title,
+.empty-state-title {
+  font-family: "Caveat", Georgia, serif;
+  font-size: 2.75em;
+  font-weight: 600;
+}
+
+.app-shell {
+  background-color: #f5f6fa;
+  background-image:
+    radial-gradient(ellipse at 82% 8%, rgba(107, 124, 255, 0.07), transparent 32rem),
+    linear-gradient(rgba(99, 110, 140, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 110, 140, 0.025) 1px, transparent 1px);
+  background-size: auto, 32px 32px, 32px 32px;
+}
+
+.login-story {
+  background-image:
+    radial-gradient(ellipse at 82% 12%, rgba(115, 130, 255, 0.17), transparent 34rem),
+    linear-gradient(145deg, #12141b 0%, #171a24 62%, #101216 100%);
+}
+
+.login-headline {
+  text-wrap: balance;
+}
+
+.login-orbit {
+  box-shadow: 0 0 0 28px rgba(255, 255, 255, 0.025), 0 0 0 56px rgba(255, 255, 255, 0.018);
+}
+
+.login-form-panel {
+  background:
+    radial-gradient(ellipse at 90% 8%, rgba(88, 107, 232, 0.055), transparent 24rem),
+    #f7f8fb;
+}
+
+.login-form-card {
+  border: 1px solid rgba(226, 228, 236, 0.9);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.86);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  box-shadow: 0 24px 70px rgba(28, 33, 54, 0.07);
+}
+
+.workspace-header {
+  position: relative;
+  z-index: 5;
+  min-height: 5rem;
+  border-color: #e7e9f0;
+  background-color: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 6px 24px rgba(27, 35, 63, 0.035);
+  backdrop-filter: blur(18px);
+}
+
+.workspace-header > div:first-child > div:last-child {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.workspace-header button,
+.workspace-sidebar button {
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.workspace-header button:hover,
+.workspace-sidebar button:hover {
+  transform: translateY(-1px);
+}
+
+.workspace-sidebar {
+  position: relative;
+  z-index: 6;
+  flex-shrink: 0;
+  border-color: #e6e8ef;
+  background: rgba(250, 250, 252, 0.96);
+  box-shadow: 12px 0 36px rgba(27, 35, 63, 0.035);
+}
+
+.sidebar-heading {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(88, 107, 232, 0.09), transparent 13rem),
+    rgba(255, 255, 255, 0.7);
+}
+
+.document-list {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+
+.document-row {
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.document-row:hover {
+  border-color: #e7e9f0;
+  background-color: #fff;
+  box-shadow: 0 6px 18px rgba(27, 35, 63, 0.05);
+}
+
+.document-row[class*="bg-blue-50"] {
+  border-color: #cdd3ff;
+  background: linear-gradient(110deg, #f1f3ff, #fff) !important;
+  box-shadow: inset 3px 0 #586be8, 0 8px 20px rgba(53, 69, 173, 0.07);
+}
+
+.document-row h3 {
+  letter-spacing: -0.015em;
+}
+
+.document-toolbar {
+  position: relative;
+  z-index: 4;
+  padding: 1.1rem 1.5rem;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(88, 107, 232, 0.045), transparent 25rem),
+    rgba(255, 255, 255, 0.92);
+}
+
+.document-heading > h1,
+.document-heading > input {
+  font-family: "Merriweather", Georgia, serif;
+  letter-spacing: -0.035em;
+}
+
+.document-heading > span {
+  border: 1px solid #e6e8f0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.document-heading details > summary {
+  border-color: #e2e5ef;
+  background: rgba(255, 255, 255, 0.8);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.025em;
+}
+
+.document-canvas {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(101, 117, 230, 0.035), transparent 40rem),
+    #fff;
+}
+
+.document-canvas .bn-container {
+  background: transparent;
+}
+
+.document-canvas .bn-editor {
+  padding-top: 2rem;
+}
+
+.auth-input-field {
+  border-color: #e1e4ee;
+  border-radius: 0.85rem;
+  padding: 0.9rem 1rem;
+  background: #fbfbfd;
+  font-size: 0.9rem;
+}
+
+.auth-input-field:focus {
+  border-color: #7583eb;
+  box-shadow: 0 0 0 4px rgba(88, 107, 232, 0.11);
+}
+
+.auth-button {
+  border-radius: 0.85rem;
+  background: linear-gradient(110deg, #586be8, #4657cf);
+  box-shadow: 0 8px 18px rgba(70, 87, 207, 0.18);
+}
+
+.auth-button:hover {
+  background: linear-gradient(110deg, #4b5ed9, #3e4fc3);
+  box-shadow: 0 10px 24px rgba(70, 87, 207, 0.24);
+}
+
+.workspace-empty-state {
+  position: relative;
+  overflow: hidden;
+}
+
+.empty-state-content {
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(102, 119, 239, 0.085), transparent 28rem),
+    rgba(255, 255, 255, 0.94);
+  box-shadow: 0 28px 90px rgba(31, 39, 72, 0.09);
+}
+
+.empty-state-content::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(90, 103, 148, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90, 103, 148, 0.035) 1px, transparent 1px);
+  background-size: 34px 34px;
+  content: "";
+  mask-image: linear-gradient(120deg, #000 0%, transparent 85%);
+  pointer-events: none;
+}
+
+.empty-state-content > * {
+  position: relative;
+  z-index: 1;
+}
+
+.empty-state-content > div:first-child {
+  display: grid;
+  width: 3.75rem;
+  height: 3.75rem;
+  place-items: center;
+  border: 1px solid #e4e6f0;
+  border-radius: 1.1rem;
+  background: linear-gradient(145deg, #f8f9ff, #eff1ff);
+  box-shadow: 0 8px 24px rgba(74, 91, 196, 0.09);
+}
+
+.empty-state-title {
+  max-width: 14ch;
+  text-wrap: balance;
+}
+
+.empty-state-content p {
+  text-wrap: pretty;
+}
+
+.empty-state-content b {
+  font-weight: 500;
+}
+
+:root[data-font-family="serif"] body,
+:root[data-font-family="serif"] .bn-editor {
+  font-family: "Merriweather", Georgia, "Times New Roman", serif;
+}
+
+:root[data-theme="dark"] .workspace-header,
+:root[data-theme="dark"] .sidebar-heading {
+  background-color: rgba(25, 26, 29, 0.92);
+}
+
+:root[data-theme="dark"] .workspace-sidebar {
+  background: #17181b;
+}
+
+:root[data-theme="dark"] .document-row {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+:root[data-theme="dark"] .document-row:hover {
+  border-color: #34353a;
+  background: #202126;
+}
+
+:root[data-theme="dark"] .document-row[class*="bg-blue-50"] {
+  border-color: #424a83;
+  background: linear-gradient(110deg, #252942, #1d1e23) !important;
+}
+
+:root[data-theme="dark"] .empty-state-content,
+:root[data-theme="dark"] .login-form-card,
+:root[data-theme="dark"] .document-toolbar {
+  border-color: #34353a;
+  background: #191a1d;
+}
+
+:root[data-theme="dark"] .empty-state-content::before {
+  opacity: 0.2;
+}
+
+:root[data-theme="dark"] .empty-state-content > div:first-child {
+  border-color: #34353a;
+  background: #22242b;
+}
+
+:root[data-theme="dark"] .login-form-panel {
+  background: #141518;
+}
+
+:root[data-theme="dark"] .document-canvas {
+  background: #191a1d;
+}
+
+:root[data-theme="dark"] .document-heading details > summary {
+  border-color: #34353a;
+  background: #202126;
+}
+
+:root[data-theme="dark"] .auth-input-field {
+  border-color: #3a3b42;
+  background: #202126;
+  color: #f3f4f6;
+}
+
+:root[data-theme="dark"] .login-form-card.bg-white {
+  background: #191a1d !important;
+}
+
+@media (max-width: 640px) {
+  .workspace-sidebar {
+    width: min(19rem, 82vw);
+  }
+
+  .workspace-header {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .empty-state-content {
+    border-radius: 1.5rem;
+  }
+}
