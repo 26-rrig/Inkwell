@@ -44,5 +44,6 @@ This file records the initial app capabilities and the notable product, deployme
 
 ### Deployment status
 
-- Pushed the code changes to the GitHub `main` branch.
-- The public Vercel site was still serving an older frontend bundle at the last check; it needs a deployment of the latest `main` commit to publish the frontend changes.
+- Pushed the code changes, this changelog, and its README link to GitHub `main` as `cc2a894`; verified the remote branch matches the local commit.
+- The public Vercel site still serves `index-BNgNqIdj.js`, while the current build produces `index-D8YQiNNC.js`. The latest push did not update the live bundle.
+- The Vercel project settings require account sign-in, so its Git connection or deployment cannot be changed from the available dashboard session.
