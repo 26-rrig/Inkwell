@@ -47,3 +47,9 @@ This file records the initial app capabilities and the notable product, deployme
 - Pushed the code changes, this changelog, and its README link to GitHub `main` as `cc2a894`; verified the remote branch matches the local commit.
 - The public Vercel site still serves `index-BNgNqIdj.js`, while the current build produces `index-D8YQiNNC.js`. The latest push did not update the live bundle.
 - The Vercel project settings require account sign-in, so its Git connection or deployment cannot be changed from the available dashboard session.
+
+### Document rendering regression
+
+- Fixed a missing React `useEffect` import that caused the document screen to crash when a document was selected.
+- Updated the lint script to type-check `tsconfig.app.json`, ensuring frontend source files are checked rather than only the root project-reference file.
+- Verified anonymous sign-in, document creation, editor initialization, text persistence through reload, reopening the document, and test-document cleanup in the local app.
