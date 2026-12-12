@@ -2,6 +2,8 @@
 
 Inkwell is a collaborative writing app built with React, Vite, and Convex. It includes rich-text editing, real-time collaboration, document sharing, account authentication, and optional PIN protection.
 
+See [CHANGELOG.md](CHANGELOG.md) for the full list of app features and project changes.
+
 ## Project structure
 
 - `src/` — React application and UI components
