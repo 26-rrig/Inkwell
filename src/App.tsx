@@ -48,6 +48,15 @@ export default function App() {
                 <p className="mt-2 text-sm leading-6 text-gray-500">Sign in to pick up where your ideas left off.</p>
               </div>
               <SignInForm />
+              <p className="mt-6 text-center text-sm text-gray-500">
+                Need help?{" "}
+                <a
+                  href="mailto:rayanr.business1607@gmail.com"
+                  className="font-medium text-[#5265E0] hover:underline"
+                >
+                  Contact support: rayanr.business1607@gmail.com
+                </a>
+              </p>
               <p className="mt-8 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-gray-400">
                 RAYAN RAHMAN. | INKWELL 2027.
               </p>

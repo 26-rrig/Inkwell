@@ -53,3 +53,7 @@ This file records the initial app capabilities and the notable product, deployme
 - Fixed a missing React `useEffect` import that caused the document screen to crash when a document was selected.
 - Updated the lint script to type-check `tsconfig.app.json`, ensuring frontend source files are checked rather than only the root project-reference file.
 - Verified anonymous sign-in, document creation, editor initialization, text persistence through reload, reopening the document, and test-document cleanup in the local app.
+
+### Login support contact
+
+- Added a visible support contact link to the sign-in page that opens an email to `rayanr.business1607@gmail.com`.
